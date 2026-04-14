@@ -1,0 +1,213 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  height: 100vh;
+  transition: 0.3s;
+}
+
+/* LEFT */
+.left {
+  flex: 1;
+  background: url("https://images.unsplash.com/photo-1605902711622-cfb43c44367f")
+    no-repeat center/cover;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #00ffcc;
+  animation: fadeIn 1s ease;
+}
+
+.overlay h1 {
+  font-size: 48px;
+  text-shadow: 0 0 20px #00ffcc;
+}
+
+/* RIGHT */
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* FORM */
+.form {
+  width: 320px;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  animation: slideUp 0.6s ease;
+}
+
+/* HEADER */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form h2 {
+  margin-bottom: 15px;
+}
+
+/* INPUT */
+.form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.2s;
+}
+
+/* BUTTON */
+.form button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* LINK */
+.forgot {
+  display: block;
+  margin-top: 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* SWITCH */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #ccc;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background: #00ffcc;
+}
+
+input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* DARK THEME */
+.dark .right {
+  background: #0d1117;
+}
+
+.dark .form {
+  background: #161b22;
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+}
+
+.dark .form h2 {
+  color: #00ffcc;
+}
+
+.dark input {
+  background: #0d1117;
+  border: 1px solid #222;
+  color: white;
+}
+
+.dark button {
+  background: linear-gradient(90deg, #00ffcc, #7b2ff7);
+  color: black;
+}
+
+.dark button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00ffcc;
+}
+
+.dark .forgot {
+  color: #aaa;
+}
+
+.dark .forgot:hover {
+  color: #00ffcc;
+}
+
+/* LIGHT THEME */
+.container:not(.dark) .right {
+  background: #f5f7fb;
+}
+
+.container:not(.dark) .form {
+  background: white;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.container:not(.dark) input {
+  border: 1px solid #ddd;
+}
+
+.container:not(.dark) button {
+  background: #1e5bd8;
+  color: white;
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
